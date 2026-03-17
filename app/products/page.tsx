@@ -27,28 +27,49 @@ export default async function ProductsPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
-            {products.map((product: any) => (
-              <Link 
-                href={`/products/${product.slug}`} 
-                key={product.id}
-                className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow group"
-              >
-                <div className="h-48 sm:h-56 lg:h-64 bg-gradient-to-br from-[#1a1a2e] to-[#16213e] flex items-center justify-center group-hover:scale-105 transition-transform">
-                  <span className="text-5xl sm:text-6xl">📦</span>
-                </div>
-                <div className="p-4 sm:p-6">
-                  <h3 className="text-lg sm:text-xl font-bold mb-2 group-hover:text-[#e94560] transition-colors">
-                    {product.title}
-                  </h3>
-                  {product.description && (
-                    <p className="text-gray-600 text-sm line-clamp-2">{product.description}</p>
-                  )}
-                  {product.price && (
-                    <p className="text-[#e94560] font-bold mt-3">¥{product.price}</p>
-                  )}
-                </div>
-              </Link>
-            ))}
+            {products.map((product: any) => {
+              // 解析多张图片，取第一张作为缩略图
+              const images = product.image_url ? product.image_url.split(',').filter(Boolean) : [];
+              const thumbnail = images[0] || null;
+              
+              return (
+                <Link 
+                  href={`/products/${product.slug}`} 
+                  key={product.id}
+                  className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow group"
+                >
+                  <div className="h-48 sm:h-56 lg:h-64 bg-gradient-to-br from-[#1a1a2e] to-[#16213e] flex items-center justify-center group-hover:scale-105 transition-transform overflow-hidden">
+                    {thumbnail ? (
+                      <img 
+                        src={thumbnail} 
+                        alt={product.title}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <span className="text-5xl sm:text-6xl">📦</span>
+                    )}
+                  </div>
+                  <div className="p-4 sm:p-6">
+                    <h3 className="text-lg sm:text-xl font-bold mb-2 group-hover:text-[#e94560] transition-colors">
+                      {product.title}
+                    </h3>
+                    {product.description && (
+                      <p className="text-gray-600 text-sm line-clamp-2">{product.description}</p>
+                    )}
+                    <div className="flex justify-between items-center mt-3">
+                      {product.price && (
+                        <p className="text-[#e94560] font-bold">¥{product.price}</p>
+                      )}
+                      {product.category && (
+                        <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">
+                          {product.category}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         )}
       </div>

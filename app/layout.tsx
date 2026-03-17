@@ -6,6 +6,9 @@ import Footer from '@/components/Footer';
 export const metadata: Metadata = {
   title: '河南盖文电子商务有限公司 - 中己',
   description: '河南盖文电子商务有限公司，商标：中己。专业的产品和服务，企业动态，资质荣誉',
+  icons: {
+    icon: '/favicon.jpg',
+  },
 };
 
 export default function RootLayout({

@@ -97,7 +97,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* Quick Actions */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
           <Link href="/admin/products/new" className="bg-white rounded-xl shadow p-6 hover:shadow-lg transition-shadow">
             <div className="text-2xl mb-2">➕</div>
             <div className="font-semibold">添加产品</div>
@@ -105,6 +105,10 @@ export default function AdminDashboard() {
           <Link href="/admin/products" className="bg-white rounded-xl shadow p-6 hover:shadow-lg transition-shadow">
             <div className="text-2xl mb-2">📦</div>
             <div className="font-semibold">管理产品</div>
+          </Link>
+          <Link href="/admin/categories" className="bg-white rounded-xl shadow p-6 hover:shadow-lg transition-shadow">
+            <div className="text-2xl mb-2">📂</div>
+            <div className="font-semibold">分类管理</div>
           </Link>
           <Link href="/admin/news/new" className="bg-white rounded-xl shadow p-6 hover:shadow-lg transition-shadow">
             <div className="text-2xl mb-2">📰</div>

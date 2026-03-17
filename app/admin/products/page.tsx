@@ -8,7 +8,7 @@ export default function AdminProductsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/products')
+    fetch('/api/products?all=1')
       .then((res) => res.json())
       .then((data) => {
         setProducts(data);
@@ -16,6 +16,21 @@ export default function AdminProductsPage() {
       })
       .catch(() => setLoading(false));
   }, []);
+
+  const handleDelete = async (id: number, title: string) => {
+    if (!confirm(`确定要删除产品「${title}」吗？`)) return;
+    
+    try {
+      const res = await fetch(`/api/products/${id}`, { method: 'DELETE' });
+      if (res.ok) {
+        setProducts(products.filter(p => p.id !== id));
+      } else {
+        alert('删除失败');
+      }
+    } catch {
+      alert('删除失败');
+    }
+  };
 
   if (loading) return <div className="p-8 text-center">加载中...</div>;
 
@@ -52,6 +67,7 @@ export default function AdminProductsPage() {
                   <th className="px-6 py-3 text-left text-sm font-medium text-gray-500">分类</th>
                   <th className="px-6 py-3 text-left text-sm font-medium text-gray-500">价格</th>
                   <th className="px-6 py-3 text-left text-sm font-medium text-gray-500">状态</th>
+                  <th className="px-6 py-3 text-left text-sm font-medium text-gray-500">操作</th>
                 </tr>
               </thead>
               <tbody className="divide-y">
@@ -62,7 +78,32 @@ export default function AdminProductsPage() {
                     <td className="px-6 py-4 text-gray-500">{product.category || '-'}</td>
                     <td className="px-6 py-4">{product.price || '-'}</td>
                     <td className="px-6 py-4">
-                      <span className="text-green-600">已发布</span>
+                      <span className={product.published ? 'text-green-600' : 'text-gray-400'}>
+                        {product.published ? '已发布' : '未发布'}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="flex gap-3">
+                        <Link 
+                          href={`/products/${product.slug}`}
+                          target="_blank"
+                          className="text-blue-600 hover:text-blue-800"
+                        >
+                          查看
+                        </Link>
+                        <Link 
+                          href={`/admin/products/${product.id}/edit`}
+                          className="text-[#e94560] hover:text-[#d63d56]"
+                        >
+                          编辑
+                        </Link>
+                        <button
+                          onClick={() => handleDelete(product.id, product.title)}
+                          className="text-red-600 hover:text-red-800"
+                        >
+                          删除
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

@@ -1,8 +1,16 @@
 import { NextResponse } from 'next/server';
 import sqlite from '@/db';
 
-export async function GET() {
-  const products = sqlite.prepare('SELECT * FROM products WHERE published = 1 ORDER BY created_at DESC').all();
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const all = searchParams.get('all');
+  
+  let products;
+  if (all === '1') {
+    products = sqlite.prepare('SELECT * FROM products ORDER BY created_at DESC').all();
+  } else {
+    products = sqlite.prepare('SELECT * FROM products WHERE published = 1 ORDER BY created_at DESC').all();
+  }
   return NextResponse.json(products);
 }
 
